@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ITask } from '../../../core/models';
 import { TaskApi } from '../../../core/services/task-api';
 import { HasUnsavedChanges } from '../../../core/guards/unsaved-changes-guard';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-task-detail',
@@ -12,21 +13,14 @@ import { HasUnsavedChanges } from '../../../core/guards/unsaved-changes-guard';
 })
 export class TaskDetail implements OnInit, HasUnsavedChanges {
   private readonly _taskApi = inject(TaskApi);
+  private readonly _activatedRoute = inject(ActivatedRoute);
+  private readonly _router = inject(Router);
 
-  task = signal<ITask>({
-    id: 'TSK-1029',
-    projectId: 'PRJ-101',
-    title: 'Implementar autenticação JWT',
-    description: 'Criar o fluxo de login com access token e refresh token no backend e frontend.',
-    status: 'in_progress'
-  });
-  editedTask = signal<ITask | null>({
-    id: 'TSK-1029',
-    projectId: 'PRJ-101',
-    title: 'Implementar autenticação JWT',
-    description: 'Criar o fluxo de login com access token e refresh token no backend e frontend.',
-    status: 'in_progress'
-  });
+  task = signal<ITask>(this._activatedRoute.snapshot.data['task'] || null);
+  // Cria uma cópia rasa da task da rota no signal para editar sem alterar o dado original.
+  editedTask = signal<ITask | null>(this._activatedRoute.snapshot.data['task'] ? {...this._activatedRoute.snapshot.data['task']}
+    : null
+  );
   isDirty = signal(false);
   isSaving = signal(false);
 
@@ -58,6 +52,8 @@ export class TaskDetail implements OnInit, HasUnsavedChanges {
   }
 
   close(): void {
-
+    this._router.navigate([{outlets: {detail: null}}], {
+      relativeTo: this._activatedRoute.parent,
+    });
   }
 }

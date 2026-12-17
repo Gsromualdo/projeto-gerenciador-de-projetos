@@ -13,6 +13,7 @@
       <div class="flex flex-col gap-2">
         <label class="text-xs font-bold uppercase tracking-wider text-slate-300">Título da Tarefa</label>
         <input
+          data-testid="task-title-input"
           type="text"
           [(ngModel)]="taskToEdit.title"
           name="title"
@@ -57,8 +58,8 @@
         <span class="text-xs text-slate-500 font-medium">Nenhuma alteração</span>
       }
       <div class="flex items-center gap-3">
-        <button type="button" class="px-4 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 text-sm font-medium transition-all" (click)="close()">Cancelar</button>
-        <button type="button" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold py-2.5 px-6 rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all" (click)="save()" [disabled]="!isDirty() || isSaving()">
+        <button data-testid="close-modal-btn" type="button" class="px-4 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 text-sm font-medium transition-all" (click)="close()">Cancelar</button>
+        <button data-testid="save-task-btn" type="button" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-bold py-2.5 px-6 rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all" (click)="save()" [disabled]="!isDirty() || isSaving()">
           {{ isSaving() ? 'Gravando...' : 'Salvar Tarefa' }}
         </button>
       </div>

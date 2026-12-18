@@ -11,7 +11,7 @@ describe('Auth Manager Service',()=>{
     let routerMock ={
         navigate: vi.fn()
     };
-
+    
     beforeEach(()=>{
         localStorage.clear();
         vi.clearAllMocks();

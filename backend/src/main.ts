@@ -40,5 +40,5 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Backend rodando na porta ${PORT}`);
-  console.log('Está em produção',process.env.FRONTEND_URL)
+  console.log('Está em produção',process.env.FRONTEND_URL);
 });

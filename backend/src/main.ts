@@ -6,10 +6,20 @@ import taskRoutes from './routes/tasks.routes';
 import adminRoutes from './routes/admin.routes';
 import { db } from './data/db';
 import { authMiddleware } from './middleware/auth.middleware';
+import { env } from 'node:process';
 
 const app = express();
 
-app.use(cors());
+if(process.env.NODE_ENV ==='production'){
+  app.use(cors({
+    origin: process.env.FRONTEND_URL,
+  }))
+} else {
+  app.use(cors({
+    origin: "http://localhost:4200",
+  }));
+}
+
 app.use(express.json());
 
 // Simula latência de rede (300ms)
@@ -30,4 +40,5 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Backend rodando na porta ${PORT}`);
+  console.log('Está em produção',process.env.FRONTEND_URL)
 });
